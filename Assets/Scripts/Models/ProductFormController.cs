@@ -34,15 +34,22 @@ public class ProductFormController : MonoBehaviour
 
     private void Awake()
     {
-        rootPanel.SetActive(false);
-        deleteConfirmPanel.SetActive(false);
-        imageUrlInput.onEndEdit.AddListener(OnImageUrlChanged);
+        if (rootPanel != null)
+            rootPanel.SetActive(false);
+
+        if (deleteConfirmPanel != null)
+            deleteConfirmPanel.SetActive(false);
+
+        if (imageUrlInput != null)
+            imageUrlInput.onEndEdit.AddListener(OnImageUrlChanged);
     }
 
     public void OpenForNew()
     {
         _isEditMode = false;
         _currentProduct = null;
+
+        rootPanel.SetActive(true);
 
         titleText.text = "Yeni Ürün";
         nameInput.text = "";
@@ -54,7 +61,6 @@ public class ProductFormController : MonoBehaviour
         deleteButton.gameObject.SetActive(false);
         deleteConfirmPanel.SetActive(false);
 
-        rootPanel.SetActive(true);
         previewImage.texture = placeholderTexture;
     }
 
@@ -62,6 +68,8 @@ public class ProductFormController : MonoBehaviour
     {
         _isEditMode = true;
         _currentProduct = product;
+
+        rootPanel.SetActive(true);
 
         titleText.text = "Ürünü Düzenle";
         nameInput.text = product.name;
@@ -73,8 +81,10 @@ public class ProductFormController : MonoBehaviour
         deleteButton.gameObject.SetActive(true);
         deleteConfirmPanel.SetActive(false);
 
-        rootPanel.SetActive(true);
-        StartCoroutine(LoadPreview(product.imageUrl));
+        if (!string.IsNullOrEmpty(product.imageUrl))
+            StartCoroutine(LoadPreview(product.imageUrl));
+        else
+            previewImage.texture = placeholderTexture;
     }
 
     public void Close()
@@ -130,7 +140,7 @@ public class ProductFormController : MonoBehaviour
 
     private void OnImageUrlChanged(string url)
     {
-        if (rootPanel.activeSelf)
+        if (rootPanel.activeSelf && !string.IsNullOrEmpty(url))
             StartCoroutine(LoadPreview(url));
     }
 
@@ -187,6 +197,7 @@ public class ProductFormController : MonoBehaviour
         yield return apiClient.CreateProduct(product,
             created =>
             {
+                Debug.Log($"Product created: {created.name}");
                 Close();
                 listScreen.ReloadList();
             },
@@ -199,6 +210,7 @@ public class ProductFormController : MonoBehaviour
         yield return apiClient.UpdateProduct(product,
             updated =>
             {
+                Debug.Log($"Product updated: {updated.id}");
                 Close();
                 listScreen.ReloadList();
             },
@@ -211,6 +223,7 @@ public class ProductFormController : MonoBehaviour
         yield return apiClient.DeleteProduct(id,
             () =>
             {
+                Debug.Log($"Product deleted: {id}");
                 deleteConfirmPanel.SetActive(false);
                 Close();
                 listScreen.ReloadList();

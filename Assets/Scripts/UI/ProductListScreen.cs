@@ -8,7 +8,6 @@ public class ProductListScreen : MonoBehaviour
     [SerializeField] private ProductFormController formController;
     [SerializeField] private Transform contentRoot;
     [SerializeField] private ProductListItemView itemPrefab;
-    [SerializeField] private GameObject loadingIndicator;
 
     private readonly List<GameObject> _spawnedItems = new List<GameObject>();
 
@@ -29,8 +28,6 @@ public class ProductListScreen : MonoBehaviour
 
     private IEnumerator LoadAndRenderProducts()
     {
-        SetLoading(true);
-
         List<Product> products = null;
         string error = null;
 
@@ -38,8 +35,6 @@ public class ProductListScreen : MonoBehaviour
             result => products = result,
             err => error = err
         );
-
-        SetLoading(false);
 
         if (!string.IsNullOrEmpty(error))
         {
@@ -68,12 +63,7 @@ public class ProductListScreen : MonoBehaviour
     {
         foreach (var go in _spawnedItems)
             Destroy(go);
-
+        
         _spawnedItems.Clear();
-    }
-
-    private void SetLoading(bool isLoading)
-    {
-        loadingIndicator?.SetActive(isLoading);
     }
 }
