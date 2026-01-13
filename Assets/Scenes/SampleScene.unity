@@ -2374,7 +2374,6 @@ GameObject:
   - component: {fileID: 734197727}
   - component: {fileID: 734197726}
   - component: {fileID: 734197725}
-  - component: {fileID: 734197729}
   m_Layer: 5
   m_Name: Canvas
   m_TagString: Untagged
@@ -2466,18 +2465,6 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0, y: 0}
---- !u!114 &734197729
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 734197724}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 3e89b05ada229544c92fa61a7f01e200, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::SafeAreaFitter
 --- !u!1 &749652915
 GameObject:
   m_ObjectHideFlags: 0
@@ -4862,6 +4849,7 @@ GameObject:
   - component: {fileID: 1599771415}
   - component: {fileID: 1599771414}
   - component: {fileID: 1599771416}
+  - component: {fileID: 1599771417}
   m_Layer: 5
   m_Name: ProductListPanel
   m_TagString: Untagged
@@ -4944,6 +4932,18 @@ MonoBehaviour:
   formController: {fileID: 1849301926}
   contentRoot: {fileID: 984570868}
   itemPrefab: {fileID: 4840944135224796933, guid: dfe6e4595714b904e88caedeb4fecb10, type: 3}
+--- !u!114 &1599771417
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1599771412}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3e89b05ada229544c92fa61a7f01e200, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SafeAreaFitter
 --- !u!1 &1622309397
 GameObject:
   m_ObjectHideFlags: 0
